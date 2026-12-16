@@ -1,0 +1,17 @@
+menu "Wi-Fi Motion Intelligence"
+    config WMI_WIFI_SSID
+        string "Wi-Fi SSID"
+        default "my-ssid"
+    config WMI_WIFI_PASS
+        string "Wi-Fi password"
+        default "my-password"
+    config WMI_SERVER_IP
+        string "Server IP (backend running uvicorn)"
+        default "192.168.1.10"
+    config WMI_NODE_ID
+        string "Unique node ID (must match the ID registered in the dashboard)"
+        default "ESP-01"
+    config WMI_FORWARD_ALL
+        bool "Forward CSI of every transmitter (debug; default: router + sensing peers only)"
+        default n
+endmenu

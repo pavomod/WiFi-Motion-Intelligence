@@ -596,7 +596,6 @@ planimetria), simulatore (pareti, porte), ricostruzione ambiente, analisi offlin
 
 ```
 AVVIA.bat                 avvio con doppio clic
-CLAUDE.md                 note per lo sviluppo assistito
 scripts/avvia.ps1         installazione + avvio
 backend/
   app/main.py             API REST + WebSocket, serve l'interfaccia compilata
@@ -620,5 +619,3 @@ firmware/esp32_csi/       firmware nodo ESP32 (ESP-IDF)
 tools/esp32_emulator.py   emulatore di rete ESP32 per provare LIVE senza hardware
 Dockerfile, docker-compose.yml
 ```
-#   W i F i - M o t i o n - I n t e l l i g e n c e  
- 

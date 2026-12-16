@@ -1,0 +1,31 @@
+# Full stack: TimescaleDB + backend (serves the built frontend on :8000).
+#   docker compose up --build
+services:
+  db:
+    image: timescale/timescaledb:latest-pg16
+    environment:
+      POSTGRES_DB: wmi
+      POSTGRES_USER: wmi
+      POSTGRES_PASSWORD: wmi_change_me
+    volumes:
+      - ./backend/db/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - wmi-db:/var/lib/postgresql/data
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wmi"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: .
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      WMI_DATABASE_URL: postgresql://wmi:wmi_change_me@db:5432/wmi
+      WMI_MODE: demo
+      WMI_CONFIG: B
+    ports:
+      - "8000:8000"          # dashboard + API + WebSocket
+      - "5500:5500/udp"      # CSI packets from ESP32 nodes
+volumes:
+  wmi-db:
